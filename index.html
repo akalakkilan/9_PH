@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal Blok Public Health FK UMS — Patient Safety & Manajemen Risiko</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f8;
+    --text: #182230;
+    --text-muted: #5b677a;
+    --border: #dce3ee;
+    --primary: #0f4c81;
+    --primary-hover: #0b3a63;
+    --accent: #0ea5a4;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --shadow: 0 6px 20px rgba(15, 35, 65, 0.08);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0d131d;
+    --surface: #151e2c;
+    --surface-2: #1e2a3d;
+    --text: #e9eef6;
+    --text-muted: #9aa7bd;
+    --border: #2a3950;
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --accent: #2dd4bf;
+    --success: #4ade80;
+    --success-bg: rgba(34, 197, 94, 0.16);
+    --danger: #f87171;
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --warning: #fbbf24;
+    --warning-bg: rgba(245, 158, 11, 0.16);
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.25s, color 0.25s;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand h1 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.2px;
+  }
+  .brand span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-icon {
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+  }
+  .btn-icon:hover { filter: brightness(0.95); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 18px;
+    font-size: 0.92rem;
+  }
+  [data-theme="dark"] .btn-primary { color: #08121e; }
+  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--primary); }
+
+  .btn-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    border: 1px solid var(--warning);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 22px auto;
+    padding: 0 16px 48px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* HOME VIEW */
+  .hero {
+    text-align: center;
+    padding: 26px 18px;
+  }
+  .hero h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .hero p {
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 18px;
+    font-size: 0.94rem;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-box .val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-box .lbl {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .mode-card {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .mode-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+  .mode-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .mode-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-2);
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+  }
+  select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  label.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* QUIZ LAYOUT */
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .quiz-layout { grid-template-columns: 1fr; }
+  }
+
+  .quiz-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .timer-pill {
+    background: var(--danger-bg);
+    color: var(--danger);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 1px solid var(--danger);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+  }
+  .badge-high { background: var(--danger-bg); color: var(--danger); }
+  .badge-med { background: var(--warning-bg); color: var(--warning); }
+  .badge-topic { background: var(--surface-2); color: var(--primary); border: 1px solid var(--border); }
+  .badge-tax { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .stem {
+    font-size: 1.02rem;
+    margin: 14px 0 18px;
+    line-height: 1.7;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--primary);
+  }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: rgba(15, 76, 129, 0.1);
+  }
+  [data-theme="dark"] .option-btn.selected {
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .option-btn.wrong .option-letter {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* EXPLANATION BOX */
+  .explanation-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border-left: 5px solid var(--accent);
+    font-size: 0.9rem;
+  }
+  .explanation-box h4 {
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+    color: var(--primary);
+  }
+  .exp-item {
+    margin-bottom: 7px;
+    padding-left: 4px;
+  }
+  .exp-item.is-correct {
+    color: var(--success);
+    font-weight: 600;
+  }
+  .poin-ingat {
+    margin-top: 12px;
+    padding: 10px 13px;
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .source-tag {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* SIDEBAR NAVIGATOR */
+  .nav-panel h3 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .nav-num {
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .nav-num.current {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.2);
+  }
+  .nav-num.answered {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  [data-theme="dark"] .nav-num.answered { color: #08121e; }
+  .nav-num.flagged {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-color: var(--warning);
+  }
+  .nav-num.is-right {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .nav-num.is-wrong {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* RESULT VIEW */
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid var(--primary);
+    background: var(--surface-2);
+  }
+  .score-circle .big {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .score-circle .sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .bar-row {
+    margin-bottom: 12px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 12px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+  }
+
+  .review-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Blok Public Health FK UMS</h1>
+    <span>Bank Soal: Keselamatan Pasien (9.1) & Manajemen Risiko (9.2)</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" id="btnHomeNav" onclick="goHome()">🏠 Beranda</button>
+    <button class="btn-icon" id="btnTheme" onclick="toggleTheme()">🌙 Gelap</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME SCREEN -->
+  <section id="viewHome">
+    <div class="card hero">
+      <h2>Simulasi & Latihan Ujian Blok Public Health</h2>
+      <p>Disusun berbasis 100% PPT kuliah <strong>dr. Nida Faradisa Fauziyah, MMR., FISPH, FISCM</strong> (Konsep Dasar Keselamatan Pasien 2026 & Manajemen Risiko ISO 31000). Pilih mode belajar di bawah ini.</p>
+
+      <div class="stats-grid" id="homeStats">
+        <div class="stat-box"><div class="val">25</div><div class="lbl">Total Bank Soal</div></div>
+        <div class="stat-box"><div class="val" id="statHighCount">19</div><div class="lbl">Prediksi TINGGI</div></div>
+        <div class="stat-box"><div class="val" id="statBestScore">-</div><div class="lbl">Skor Terbaik</div></div>
+        <div class="stat-box"><div class="val" id="statSessions">0</div><div class="lbl">Sesi Selesai</div></div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="topicFilter"><strong>Filter Topik (Mode Latihan):</strong></label>
+          <select id="topicFilter"></select>
+        </div>
+        <div class="control-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkShuffleOpts" checked>
+            Acak Urutan Opsi (A–E)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkShuffleQ">
+            Acak Nomor Soal
+          </label>
+          <button class="btn-icon" onclick="resetProgress()" title="Hapus riwayat belajar di browser">🗑️ Reset Progres</button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card">
+          <div>
+            <h3>📘 Mode Latihan per Topik</h3>
+            <p>Umpan balik benar/salah, pembahasan lengkap tiap opsi, Poin Ingat, dan sumber slide tampil <strong>langsung</strong> setelah memilih jawaban.</p>
+          </div>
+          <button class="btn-primary" onclick="startQuiz('practice')">Mulai Latihan</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <h3>⏱️ Mode Simulasi Ujian</h3>
+            <p>Timer mundur (1 menit/soal) untuk seluruh 25 soal. Tanpa umpan balik hingga ujian selesai, persis suasana CBT Blok FK UMS.</p>
+          </div>
+          <button class="btn-primary" onclick="startQuiz('exam')">Mulai Simulasi (25 Menit)</button>
+        </div>
+
+        <div class="mode-card">
+          <div>
+            <h3>🔥 Fokus Prediksi TINGGI</h3>
+            <p>Khusus 19 soal berlabel <strong>Prediksi TINGGI</strong> yang paling sering keluar di ujian (SKP 1–6, IKP, Swiss Cheese, Matriks Risiko, AHRQ, Residual Risk).</p>
+          </div>
+          <button class="btn-primary" onclick="startQuiz('high')">Fokus Prediksi Tinggi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="viewQuiz" class="hidden">
+    <div class="quiz-layout">
+      <div class="card">
+        <div class="quiz-topbar">
+          <div>
+            <strong id="qCounter">Soal 1 / 25</strong>
+            <span id="modeLabel" style="font-size:0.82rem; color:var(--text-muted); margin-left:8px;"></span>
+          </div>
+          <div id="timerBox" class="timer-pill hidden">⏱️ 25:00</div>
+        </div>
+
+        <div class="badges" id="qBadges"></div>
+        <div class="stem" id="qStem"></div>
+        <div class="options-list" id="qOptions"></div>
+
+        <div id="qExplanation" class="explanation-box hidden"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-secondary" id="btnPrev" onclick="prevQuestion()">← Sebelumnya</button>
+          <button class="btn-warning" id="btnFlag" onclick="toggleFlag()">🚩 Ragu-ragu</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" id="btnNext" onclick="nextQuestion()">Selanjutnya →</button>
+            <button class="btn-danger" id="btnFinish" onclick="confirmFinish()">Selesai & Evaluasi</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card nav-panel">
+        <h3>Navigasi Soal</h3>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--primary)"></i> Dijawab</span>
+          <span><i class="dot" style="background:var(--warning)"></i> Ragu</span>
+          <span><i class="dot" style="background:var(--success)"></i> Benar</span>
+          <span><i class="dot" style="background:var(--danger)"></i> Salah</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <button class="btn-danger" style="width:100%;" onclick="confirmFinish()">Akhiri Sesi</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="viewResult" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="margin-bottom:14px;">Hasil Evaluasi Belajar</h2>
+      <div class="score-circle">
+        <div class="big" id="resScore">0</div>
+        <div class="sub" id="resDetail">0 / 25 Benar</div>
+      </div>
+      <p id="resMessage" style="color:var(--text-muted); margin-bottom:18px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="goHome()">🏠 Kembali ke Beranda</button>
+        <button class="btn-secondary" onclick="toggleReviewList()">📖 Lihat / Sembunyikan Pembahasan Lengkap</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px;">📊 Grafik Area Lemah & Penguasaan per Topik</h3>
+      <div id="weakAreaChart"></div>
+    </div>
+
+    <div id="reviewContainer" class="hidden">
+      <h3 style="margin: 18px 0 12px;">📝 Pembahasan Lengkap Seluruh Soal</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    topic: "Konsep Dasar & Sistem Patient Safety",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C2",
+    stem: "Seorang perawat di ruang rawat inap menemukan instruksi dosis insulin yang tampak janggal pada catatan terapi pasien diabetes melitus. Perawat tersebut segera menghubungi dokter untuk mengklarifikasi dosis sebelum obat disuntikkan ke pasien. Berdasarkan <strong>3 Pilar Utama Patient Safety</strong>, tindakan perawat tersebut paling tepat dikategorikan sebagai?",
+    correctKey: "B",
+    options: [
+      { key: "A", text: "Prevention (Pencegahan), karena melibatkan verifikasi dua identitas pasien sebelum tindakan klinis.", exp: "Salah. Prevention mencegah sebelum potensi error muncul (contoh di PPT: verifikasi dua identitas sebelum ambil darah)." },
+      { key: "B", text: "Detection (Deteksi), karena berhasil menemukan potensi kesalahan sedini mungkin sebelum bahaya terjadi.", exp: "Benar. Detection bertujuan menemukan kesalahan sebelum mencapai pasien; contoh eksak di PPT adalah perawat mengklarifikasi dosis insulin yang janggal." },
+      { key: "C", text: "Mitigation (Mitigasi), karena membatasi dampak hipoglikemia berat pada pasien yang terdampak.", exp: "Salah. Mitigation dilakukan setelah insiden terjadi untuk membatasi dampak dan menolong pihak terdampak." },
+      { key: "D", text: "Learning (Pembelajaran), karena menganalisis akar masalah insiden melalui investigasi sistematis.", exp: "Salah. Learning berfokus pada pembelajaran pasca-insiden dan perbaikan sistem (misalnya melalui RCA)." },
+      { key: "E", text: "Patient Engagement, karena melibatkan pasien secara aktif dalam mengonfirmasi rencana terapi.", exp: "Salah. Pada kasus ini klarifikasi dilakukan antar-tenaga kesehatan (perawat ke dokter), bukan konfirmasi oleh pasien." }
+    ],
+    remember: "3 Pilar PS: Prevention (cegah sebelum error), Detection (tangkap error sebelum kena pasien), Mitigation & Learning (atasi dampak & perbaiki sistem).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 3 & 9"
+  },
+  {
+    id: 2,
+    topic: "Konsep Dasar & Sistem Patient Safety",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Seorang dokter menulis dosis insulin yang terlalu tinggi pada resep pasien rawat inap. Kesalahan tersebut tidak terdeteksi oleh farmasi maupun perawat, sehingga insulin terlanjur disuntikkan dan pasien mengalami <strong>hipoglikemia berat</strong>. Dalam anatomi kegagalan klinis, diagnosis insiden yang paling tepat untuk kejadian berbahaya akibat pelayanan kesehatan tersebut adalah?",
+    correctKey: "A",
+    options: [
+      { key: "A", text: "Adverse Event, karena terjadi bahaya akibat pelayanan kesehatan dan bukan perjalanan alami penyakit.", exp: "Benar. Adverse Event adalah kejadian yang menyebabkan bahaya (harm) akibat pelayanan kesehatan, bukan semata-mata perjalanan alami penyakit." },
+      { key: "B", text: "Error tanpa cedera, karena kesalahan penulisan resep merupakan kegagalan proses awal.", exp: "Salah. Error tanpa cedera hanya terjadi bila kesalahan diketahui sebelum obat diberikan kepada pasien." },
+      { key: "C", text: "Natural disease progression, karena hipoglikemia merupakan komplikasi umum diabetes melitus.", exp: "Salah. Hipoglikemia pada kasus ini dipicu langsung oleh kesalahan dosis terapi, bukan perjalanan alami penyakit." },
+      { key: "D", text: "Kelalaian individu mutlak, karena setiap kejadian cedera selalu membuktikan kelalaian petugas.", exp: "Salah. PPT menegaskan bahwa tidak semua adverse event membuktikan adanya kelalaian individu semata." },
+      { key: "E", text: "Latent failure, karena kesalahan tersebut terjadi secara langsung pada titik pelayanan pasien.", exp: "Salah. Kesalahan langsung di titik pelayanan disebut active failure, bukan latent failure." }
+    ],
+    remember: "Error (gagal proses) + terlanjur kena pasien + timbul Harm (cedera) = Adverse Event.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 10–11"
+  },
+  {
+    id: 3,
+    topic: "Konsep Dasar & Sistem Patient Safety",
+    prediction: "TINGGI",
+    type: "Konsep Teoretis",
+    taxonomy: "C2",
+    stem: "Investigasi atas kesalahan pemberian dosis obat di sebuah bangsal menemukan bahwa insiden dipicu oleh <strong>beban kerja yang tinggi, kurangnya jumlah tenaga perawat, supervisi yang lemah, serta desain antarmuka resep elektronik yang membingungkan</strong>. Dalam konsep kegagalan sistemik keselamatan pasien, faktor-faktor tersembunyi bawaan organisasi tersebut disebut?",
+    correctKey: "C",
+    options: [
+      { key: "A", text: "Active failure, karena merupakan tindakan tidak aman yang langsung terlihat di garda depan.", exp: "Salah. Active failure adalah tindakan tidak aman di titik pelayanan (misal petugas salah memasukkan dosis)." },
+      { key: "B", text: "Human error murni, karena sepenuhnya berasal dari kurangnya ketelitian individu petugas.", exp: "Salah. Pendekatan modern (systems thinking) menolak menyederhanakan kelemahan organisasi sebagai human error murni." },
+      { key: "C", text: "Latent conditions, karena merupakan kelemahan sistem bawaan organisasi yang telah ada sebelumnya.", exp: "Benar. Latent conditions adalah kelemahan sistem tersembunyi bawaan organisasi (kurang tenaga, supervisi lemah, desain perangkat membingungkan)." },
+      { key: "D", text: "Blaming paradigm, karena fokus analisis berakhir pada pemberian hukuman kepada staf.", exp: "Salah. Blaming paradigm adalah budaya menyalahkan individu, bukan kategori faktor penyebab kegagalan sistemik." },
+      { key: "E", text: "Sentinel trigger, karena secara otomatis menimbulkan kematian atau kecacatan permanen.", exp: "Salah. Istilah baku dalam diferensiasi kegagalan sistemik di PPT adalah Active Failure vs Latent Conditions." }
+    ],
+    remember: "Active Failure = salah di garda depan (ujung tombak); Latent Conditions = cacat sistem tersembunyi di belakang layar (organisasi/desain).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 13 & 33"
+  },
+  {
+    id: 4,
+    topic: "Konsep Dasar & Sistem Patient Safety",
+    prediction: "SEDANG",
+    type: "Manajemen RS",
+    taxonomy: "C2",
+    stem: "Setelah sebuah rumah sakit menyosialisasikan sistem pelaporan insiden baru yang mudah diakses dan menjamin kerahasiaan pelapor, terjadi <strong>peningkatan drastis jumlah laporan insiden</strong> (terutama kejadian nyaris cedera) dalam tiga bulan pertama. Interpretasi yang paling tepat terhadap fenomena tersebut adalah?",
+    correctKey: "D",
+    options: [
+      { key: "A", text: "Mutu pelayanan klinis rumah sakit sedang mengalami penurunan yang sangat membahayakan.", exp: "Salah. Peningkatan laporan di fase awal bukan berarti bahaya pelayanan meningkat." },
+      { key: "B", text: "Kompetensi tenaga medis menurun sehingga perlu diberikan sanksi administratif tegas.", exp: "Salah. Memberikan sanksi justru mencerminkan blaming culture yang menghambat pelaporan." },
+      { key: "C", text: "Sistem pelaporan gagal menyaring kelalaian individu sehingga data menjadi bias.", exp: "Salah. Pelaporan awal tidak boleh langsung digunakan untuk menyimpulkan kelalaian individu." },
+      { key: "D", text: "Indikasi kuat terbangunnya budaya pelaporan yang transparan dan bebas dari ketakutan disalahkan.", exp: "Benar. Peningkatan drastis pelaporan di fase awal merupakan indikator positif menguatnya budaya keselamatan (no-blame culture)." },
+      { key: "E", text: "Rumah sakit wajib segera menghentikan seluruh layanan elektif untuk audit hukum.", exp: "Salah. Luaran investigasi pelaporan murni ditujukan untuk perbaikan SOP, teknologi, dan pelatihan, bukan penutupan layanan." }
+    ],
+    remember: "Laporan insiden naik drastis di awal = BUKAN RS makin bahaya, tapi sinyal positif No-Blame Culture mulai tumbuh!",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 51–53"
+  },
+  {
+    id: 5,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "TINGGI",
+    type: "Regulasi & Klinis",
+    taxonomy: "C3",
+    stem: "Seorang perawat akan mengambil spesimen darah vena di ruang rawat inap kelas III yang merawat dua pasien dengan nama depan yang sama. Mengacu pada <strong>SKP 1 (Ketepatan Identifikasi Pasien)</strong> sesuai Permenkes No. 11 Tahun 2017, protokol identifikasi dan pelabelan yang paling tepat dilakukan adalah?",
+    correctKey: "E",
+    options: [
+      { key: "A", text: "Mencocokkan nama lengkap dengan nomor tempat tidur, lalu memberi label tabung di meja perawat.", exp: "Salah. Nomor tempat tidur dilarang digunakan sebagai identitas, dan pelabelan tidak boleh ditunda hingga di meja perawat." },
+      { key: "B", text: "Mencocokkan lokasi ruangan dan tanggal lahir, lalu memberi label setelah sampel tiba di laboratorium.", exp: "Salah. Lokasi ruangan adalah identitas invalid (dilarang), dan pelabelan harus di hadapan pasien." },
+      { key: "C", text: "Menanyakan nama lengkap saja secara verbal, lalu mencocokkan dengan nomor kamar pasien.", exp: "Salah. Identifikasi wajib menggunakan minimal 2 identitas valid dan dilarang memakai nomor kamar/ruangan." },
+      { key: "D", text: "Menggunakan nomor rekam medis dan nomor tempat tidur sebagai dua identitas utama pada gelang.", exp: "Salah. Nomor tempat tidur termasuk identitas invalid yang dilarang dalam SKP 1." },
+      { key: "E", text: "Memverifikasi minimal nama lengkap dan tanggal lahir (atau No. RM), lalu memberi label spesimen di hadapan pasien.", exp: "Benar. Identitas valid SKP 1 (min. 2): Nama Lengkap, Tanggal Lahir, dan Nomor Rekam Medis; pelabelan spesimen mutlak dilakukan di hadapan pasien." }
+    ],
+    remember: "SKP 1: Min. 2 dari (Nama Lengkap, Tgl Lahir, No. RM). Haram pakai No. Bed / Lokasi Ruangan! Label spesimen wajib di depan pasien.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 16–17"
+  },
+  {
+    id: 6,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Seorang perawat menelepon DPJP untuk mengonfirmasi instruksi perubahan dosis insulin pasien menggunakan metode komunikasi terstruktur <strong>SBAR</strong>. Dalam percakapan tersebut, perawat menyampaikan: <em>\"Pasien sebelumnya mendapatkan dosis sesuai instruksi tertulis terakhir di rekam medis.\"</em> Pernyataan tersebut termasuk dalam komponen?",
+    correctKey: "B",
+    options: [
+      { key: "A", text: "Situation (S), karena menjelaskan tujuan utama panggilan telepon pada saat itu.", exp: "Salah. Situation berisi situasi saat ini (cth: 'Dokter, saya ingin mengonfirmasi perubahan dosis insulin pasien X')." },
+      { key: "B", text: "Background (B), karena menyampaikan riwayat klinis atau terapi relevan yang sebelumnya dijalani pasien.", exp: "Benar. Background memuat riwayat relevan sebelumnya, sesuai skrip kasus insulin di PPT." },
+      { key: "C", text: "Assessment (A), karena memuat penilaian perawat atas adanya perbedaan instruksi dosis.", exp: "Salah. Assessment berisi penilaian situasi (cth: 'Saya mendengar instruksi dosis yang berbeda dan belum dapat memastikan')." },
+      { key: "D", text: "Recommendation (R), karena meminta dokter menetapkan dosis dan rute pemberian terbaru.", exp: "Salah. Recommendation berisi permintaan/rekomendasi konkret (cth: 'Mohon konfirmasi dosis, jenis insulin, rute, dan waktu')." },
+      { key: "E", text: "Read-back, karena mengulang kembali instruksi verbal yang baru saja diterima dari DPJP.", exp: "Salah. Read-back adalah teknik konfirmasi ulang instruksi verbal, bukan komponen penyampaian riwayat pada SBAR." }
+    ],
+    remember: "SBAR: S (Situasi kini), B (Background/riwayat lalu), A (Assessment/penilaian masalah), R (Recommendation/minta tindakan atau konfirmasi).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 18–19"
+  },
+  {
+    id: 7,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "TINGGI",
+    type: "Regulasi & Klinis",
+    taxonomy: "C2",
+    stem: "Insulin merupakan salah satu contoh obat yang perlu diwaspadai (<strong>high-alert medication</strong>) karena kesalahan pemberian dapat memicu hipoglikemia berat hingga kematian. Strategi pengamanan utama yang direkomendasikan dalam <strong>SKP 3</strong> sebelum obat tersebut disiapkan dan diberikan adalah?",
+    correctKey: "A",
+    options: [
+      { key: "A", text: "Melakukan pemeriksaan independen ganda (double check) oleh dua petugas berbeda serta membatasi instruksi verbal.", exp: "Benar. SKP 3 menekankan independent double-check oleh petugas berbeda, pembatasan instruksi verbal (hanya gawat darurat), dan closed-loop communication." },
+      { key: "B", text: "Menyimpan seluruh sediaan insulin di lemari obat terbuka agar mudah dijangkau saat kondisi gawat darurat.", exp: "Salah. Obat high-alert harus diamankan dengan pengawasan ketat, bukan diletakkan terbuka tanpa pengamanan." },
+      { key: "C", text: "Mewajibkan seluruh perubahan dosis insulin disampaikan melalui instruksi lisan agar lebih cepat dilaksanakan.", exp: "Salah. Instruksi lisan/verbal justru sangat dibatasi sesuai kebijakan dan hanya diperbolehkan pada kondisi gawat darurat." },
+      { key: "D", text: "Menyerahkan verifikasi dosis sepenuhnya kepada satu perawat senior yang paling berpengalaman di bangsal.", exp: "Salah. Ketelitian individu tidak cukup; diperlukan pemeriksaan independen oleh petugas berbeda (double check)." },
+      { key: "E", text: "Menghapus kewajiban baca ulang instruksi pada kondisi emergensi guna menghemat waktu pemberian terapi.", exp: "Salah. Pada instruksi verbal (gawat darurat), tetap wajib menerapkan closed-loop communication (baca ulang)." }
+    ],
+    remember: "SKP 3 (High-Alert): Independent Double Check + Batasi Instruksi Verbal (hanya gawat darurat) + Closed-Loop Communication.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 20"
+  },
+  {
+    id: 8,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Di kamar operasi, pasien telah terbius dan area bedah telah didisinfeksi. <strong>Sesaat sebelum dokter bedah melakukan insisi</strong>, seluruh anggota tim operasi menghentikan aktivitasnya sejenak untuk melakukan konfirmasi verbal akhir meliputi identitas pasien, jenis prosedur, dan lokasi operasi. Tahapan dalam Trilogi Keselamatan Operasi (<strong>SKP 4</strong>) ini disebut?",
+    correctKey: "C",
+    options: [
+      { key: "A", text: "Verifikasi Praoperasi, karena memeriksa kelengkapan rekam medis dan informed consent.", exp: "Salah. Verifikasi praoperasi adalah Fase 1 (kesiapan rekam medis, informed consent, dokumen lab, dan implan) sebelum masuk tindakan." },
+      { key: "B", text: "Site Marking, karena memberikan tanda tidak luntur pada sisi tubuh yang akan dioperasi.", exp: "Salah. Site Marking adalah Fase 2 yang dilakukan dengan tanda tidak luntur dan melibatkan kesadaran pasien jika memungkinkan." },
+      { key: "C", text: "Pelaksanaan Time-Out, karena dilakukan sesaat sebelum insisi dengan melibatkan seluruh tim secara aktif.", exp: "Benar. Time-Out (Fase 3) dilakukan sesaat sebelum insisi, seluruh tim berhenti beraktivitas untuk konfirmasi verbal akhir." },
+      { key: "D", text: "Sign-Out, karena mengevaluasi kelengkapan jumlah kasa dan instrumen pasca-penutupan luka.", exp: "Salah. Konfirmasi sebelum insisi adalah Time-Out, bukan tahapan pasca-operasi." },
+      { key: "E", text: "Closed-Loop Handover, karena merupakan serah terima pasien menuju ruang pemulihan.", exp: "Salah. Closed-loop communication berkaitan dengan SKP 2/3, sedangkan proses sebelum insisi di kamar operasi adalah Time-Out." }
+    ],
+    remember: "Trilogi SKP 4: (1) Verifikasi Praoperasi -> (2) Site Marking (tanda tak luntur, pasien sadar) -> (3) Time-Out (sesaat sebelum insisi, semua berhenti).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 21"
+  },
+  {
+    id: 9,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "TINGGI",
+    type: "Klinis & PPI",
+    taxonomy: "C2",
+    stem: "Seorang dokter memeriksa grafik tanda vital yang tergantung di kaki tempat tidur pasien serta merapikan posisi tiang infus <strong>tanpa menyentuh tubuh pasien</strong>, lalu bersiap meninggalkan kamar rawat. Mengacu pada <strong>SKP 5 (5 Momen Cuci Tangan WHO)</strong> dan prosedur alkohol <em>handrub</em>, tindakan yang paling tepat dilakukan adalah?",
+    correctKey: "D",
+    options: [
+      { key: "A", text: "Tidak perlu mencuci tangan karena tidak terjadi kontak langsung dengan kulit maupun cairan tubuh pasien.", exp: "Salah. Menyentuh lingkungan sekitar pasien (tiang infus, tempat tidur) tetap mewajibkan cuci tangan (Momen ke-5)." },
+      { key: "B", text: "Cukup menggunakan sarung tangan bersih baru pada pasien berikutnya tanpa perlu melakukan kebersihan tangan.", exp: "Salah. Penggunaan sarung tangan secara klinis tidak menggantikan kebersihan tangan." },
+      { key: "C", text: "Mencuci tangan dengan alkohol handrub selama 5–10 detik sesuai momen ke-4 sesudah menyentuh pasien.", exp: "Salah. Durasi handrub alkohol adalah 20–30 detik dan kasus ini termasuk momen ke-5, bukan momen ke-4." },
+      { key: "D", text: "Melakukan cuci tangan dengan alkohol handrub selama 20–30 detik karena termasuk momen ke-5 (sesudah menyentuh lingkungan pasien).", exp: "Benar. 5 Momen WHO (2 Sebelum, 3 Sesudah): momen ke-5 adalah sesudah bersentuhan dengan lingkungan pasien, dengan durasi handrub 20–30 detik." },
+      { key: "E", text: "Melakukan cuci tangan dengan alkohol handrub selama 40–60 detik karena termasuk momen ke-3 (pajanan cairan tubuh).", exp: "Salah. Durasi 20–30 detik untuk alkohol handrub, dan tidak ada pajanan cairan tubuh pada skenario ini." }
+    ],
+    remember: "5 Momen (2 Sebelum: kontak pasien & tindakan aseptik; 3 Sesudah: cairan tubuh, kontak pasien, lingkungan pasien). Handrub = 20–30 detik (3–5 cc).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 24–25 & 43"
+  },
+  {
+    id: 10,
+    topic: "6 Sasaran Keselamatan Pasien (SKP)",
+    prediction: "SEDANG",
+    type: "Vinyet Klinis",
+    taxonomy: "C2",
+    stem: "Seorang pasien berusia 72 tahun dirawat di bangsal penyakit dalam. Saat awal masuk RS, hasil asesmen menunjukkan risiko jatuh rendah. Pada hari perawatan ke-3, dokter menambahkan kombinasi obat antihipertensi baru (<strong>polifarmasi</strong>) dan pasien mulai mengeluh pusing saat bangkit berdiri (<strong>hipotensi ortostatik</strong>). Sesuai protokol <strong>SKP 6</strong>, tindakan yang wajib dilakukan adalah?",
+    correctKey: "E",
+    options: [
+      { key: "A", text: "Tetap mempertahankan status risiko jatuh rendah karena asesmen awal sudah terdokumentasi di rekam medis.", exp: "Salah. Asesmen risiko jatuh tidak bersifat statis sepanjang masa perawatan." },
+      { key: "B", text: "Menunggu hingga pasien mengalami kejadian nyaris jatuh sebelum memasang pengaman tempat tidur.", exp: "Salah. Prinsip keselamatan pasien bersifat proaktif mencegah cedera, bukan menunggu kejadian." },
+      { key: "C", text: "Menghentikan seluruh obat antihipertensi pasien secara sepihak tanpa konfirmasi kepada DPJP.", exp: "Salah. Modifikasi terapi obat harus melalui evaluasi dan konfirmasi DPJP." },
+      { key: "D", text: "Memindahkan pasien ke ruang isolasi agar tidak melakukan mobilisasi di luar kamar perawatan.", exp: "Salah. Protokol pencegahan jatuh adalah pengamanan lingkungan fisik, bantuan mobilisasi aktif, dan edukasi, bukan isolasi." },
+      { key: "E", text: "Melakukan evaluasi ulang (asesmen ulang) risiko jatuh karena telah terjadi perubahan kondisi klinis dan terapi pasien.", exp: "Benar. PPT SKP 6 menegaskan bahwa evaluasi ulang wajib dilakukan setiap kali kondisi klinis pasien berubah." }
+    ],
+    remember: "SKP 6 (Cegah Jatuh): Evaluasi ulang WAJIB dilakukan setiap kondisi klinis pasien berubah (misal polifarmasi, hipotensi ortostatik, gangguan kesadaran).",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 26"
+  },
+  {
+    id: 11,
+    topic: "Taksonomi IKP, Pelaporan & RCA",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Seorang perawat tanpa sengaja memberikan obat oral milik pasien di tempat tidur sebelah kepada Pasien A. Kesalahan baru disadari satu jam kemudian. Setelah dilakukan pemantauan klinis ketat dan pemeriksaan laboratorium, <strong>Pasien A dinyatakan tetap stabil dan tidak mengalami cedera apa pun</strong>. Berdasarkan algoritma analisis komparatif IKP, insiden ini diklasifikasikan sebagai?",
+    correctKey: "B",
+    options: [
+      { key: "A", text: "Kejadian Nyaris Cedera (KNC / Near Miss), karena tidak menimbulkan cedera pada pasien.", exp: "Salah. KNC terjadi bila insiden BELUM mencapai pasien (terdeteksi sebelum diberikan)." },
+      { key: "B", text: "Kejadian Tidak Cedera (KTC), karena insiden telah terlanjur mencapai pasien namun nihil cedera.", exp: "Benar. Diferensiasi KNC vs KTC berfokus pada ketercapaian: jika sudah mencapai pasien tetapi hasil evaluasi normal/nihil cedera = KTC." },
+      { key: "C", text: "Kondisi Potensial Cedera (KPC), karena berpotensi menimbulkan cedera meskipun belum terjadi insiden.", exp: "Salah. KPC berarti insiden belum terjadi (baru berupa kondisi lingkungan/sistem berisiko tinggi)." },
+      { key: "D", text: "Kejadian Tidak Diharapkan (KTD), karena telah terjadi kesalahan pemberian obat pada pasien.", exp: "Salah. KTD mensyaratkan adanya cedera (harm) aktual yang dialami pasien." },
+      { key: "E", text: "Kejadian Sentinel, karena kesalahan identifikasi obat merupakan pelanggaran standar regulasi.", exp: "Salah. Sentinel adalah kejadian sangat serius/memenuhi kriteria regulasi khusus (seperti operasi salah pasien atau kematian tak terduga)." }
+    ],
+    remember: "KNC = belum kena pasien; KTC = SUDAH kena pasien tapi tidak cedera; KTD = sudah kena & cedera; Sentinel = sangat serius/kriteria khusus.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 27–28"
+  },
+  {
+    id: 12,
+    topic: "Taksonomi IKP, Pelaporan & RCA",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Saat melakukan supervisi rutin di ruang tindakan, kepala ruangan menemukan beberapa ampul <strong>elektrolit konsentrat</strong> diletakkan di meja persiapan umum tanpa label peringatan dan tanpa pengamanan khusus, meskipun belum ada petugas yang mengambil atau memberikannya ke pasien. Dalam taksonomi Insiden Keselamatan Pasien (IKP), temuan ini termasuk kategori?",
+    correctKey: "A",
+    options: [
+      { key: "A", text: "Kondisi Potensial Cedera (KPC), karena berpotensi sangat tinggi menimbulkan cedera meski insiden belum terjadi.", exp: "Benar. KPC adalah kondisi berpotensi sangat tinggi menimbulkan cedera namun insiden belum terjadi; contoh eksak di PPT adalah elektrolit konsentrat tanpa pengamanan." },
+      { key: "B", text: "Kejadian Nyaris Cedera (KNC), karena kesalahan penempatan obat berhasil ditemukan oleh kepala ruangan.", exp: "Salah. KNC terjadi bila proses kesalahan tindakan sudah berlangsung namun dicegah sebelum mencapai pasien (cth: dosis salah disetop apoteker)." },
+      { key: "C", text: "Kejadian Tidak Cedera (KTC), karena tidak ada pasien yang mengalami kerugian klinis.", exp: "Salah. KTC berarti insiden telah mencapai pasien." },
+      { key: "D", text: "Kejadian Tidak Diharapkan (KTD), karena elektrolit konsentrat tergolong obat risiko tinggi.", exp: "Salah. KTD hanya digunakan jika sudah terjadi cedera nyata pada pasien." },
+      { key: "E", text: "Kejadian Sentinel, karena melibatkan obat high-alert yang dapat menyebabkan henti jantung.", exp: "Salah. Belum ada insiden maupun dampak fatal pada pasien." }
+    ],
+    remember: "Belum ada insiden, baru KONDISI bahaya tinggi (cth: elektrolit konsentrat tanpa pengamanan) = KPC!",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 27"
+  },
+  {
+    id: 13,
+    topic: "Taksonomi IKP, Pelaporan & RCA",
+    prediction: "TINGGI",
+    type: "Manajemen RS",
+    taxonomy: "C3",
+    stem: "Seorang perawat menyadari bahwa laju tetesan infus obat risiko tinggi pada seorang pasien terpasang dua kali lebih cepat dari instruksi dokter. Berdasarkan <strong>7 langkah anatomi prosedur pelaporan insiden (IKP)</strong>, tindakan <strong>pertama kali</strong> yang wajib dilakukan oleh petugas tersebut adalah?",
+    correctKey: "C",
+    options: [
+      { key: "A", text: "Mengisi formulir pelaporan insiden internal sesuai SOP dan batas waktu pelaporan.", exp: "Salah. Lapor via sistem IKP berada pada langkah ke-4 setelah pasien aman, dieskalasi, dan didokumentasikan." },
+      { key: "B", text: "Menyusun rekomendasi perbaikan sistem dan menunjuk penanggung jawab di ruangan.", exp: "Salah. Penyusunan perbaikan berada pada langkah ke-6 setelah investigasi." },
+      { key: "C", text: "Mengamankan pasien dengan segera menghentikan proses bahaya dan memberikan bantuan klinis.", exp: "Benar. Langkah 1 prosedur IKP adalah Amankan Pasien (hentikan proses bahaya, berikan bantuan klinis) sebelum eskalasi dan pelaporan." },
+      { key: "D", text: "Menetapkan klasifikasi insiden (KTC/KTD) dan menghitung tingkat risikonya terlebih dahulu.", exp: "Salah. Penilaian & investigasi merupakan langkah ke-5." },
+      { key: "E", text: "Mengirimkan laporan eksternal secara langsung kepada Komite Keselamatan Pasien Rumah Sakit (KKP-RS) Nasional.", exp: "Salah. Pelaporan eksternal dilakukan oleh institusi rumah sakit ke KKP-RS Nasional, bukan langkah pertama petugas di samping tempat tidur." }
+    ],
+    remember: "Urutan IKP: (1) Amankan Pasien -> (2) Eskalasi DPJP/Atasan -> (3) Dokumentasi Faktual -> (4) Lapor Sistem IKP -> (5) Investigasi -> (6) Perbaikan -> (7) Pantau.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 47 & 50"
+  },
+  {
+    id: 14,
+    topic: "Taksonomi IKP, Pelaporan & RCA",
+    prediction: "TINGGI",
+    type: "Analisis Kasus",
+    taxonomy: "C4",
+    stem: "Tim Keselamatan Pasien RS melakukan investigasi <strong>Root Cause Analysis (RCA)</strong> terhadap insiden kesalahan pemberian dosis obat risiko tinggi. Ditemukan bahwa instruksi klinis tidak diverifikasi ganda, komunikasi verbal buruk, dan sistem peresepan digital lemah. Rekomendasi solusi tingkat sistem yang paling tepat sesuai prinsip RCA adalah?",
+    correctKey: "D",
+    options: [
+      { key: "A", text: "Memberikan surat peringatan keras kepada perawat dan menyimpulkan agar petugas lebih berhati-hati.", exp: "Salah. PPT menegaskan investigasi RCA TIDAK BOLEH berhenti pada kesimpulan 'petugas harus lebih berhati-hati' atau teguran individu." },
+      { key: "B", text: "Mewajibkan staf menandatangani surat pernyataan tidak akan mengulangi kesalahan serupa di masa depan.", exp: "Salah. Surat pernyataan bersifat administratif lemah dan tidak memperbaiki kelemahan desain sistem." },
+      { key: "C", text: "Menggunakan metode FMEA untuk menyelidiki siapa individu yang paling bersalah pada insiden masa lalu.", exp: "Salah. FMEA adalah pendekatan proaktif sebelum insiden terjadi, dan keduanya tidak bertujuan mencari siapa yang salah." },
+      { key: "D", text: "Penguatan verifikasi ganda, standardisasi formulir instruksi, dan pemasangan barrier teknologi berupa peringatan dosis digital.", exp: "Benar. Solusi sistemik RCA merancang sistem (system redesign) melalui penguatan verifikasi, standardisasi formulir, dan barrier teknologi." },
+      { key: "E", text: "Memindahkan petugas yang terlibat ke unit non-klinis agar tidak lagi berinteraksi dengan pasien.", exp: "Salah. Mutasi hukuman merupakan cerminan blaming culture dan tidak menghilangkan akar masalah sistemik." }
+    ],
+    remember: "RCA (Reaktif) vs FMEA (Proaktif). RCA haram berhenti di 'petugas harus hati-hati'; wajib hasilkan System Redesign!",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 54–56"
+  },
+  {
+    id: 15,
+    topic: "K3RS, PPI & Needlestick Injury",
+    prediction: "TINGGI",
+    type: "Vinyet Klinis",
+    taxonomy: "C3",
+    stem: "Seorang dokter muda tidak sengaja mengalami <strong>needlestick injury</strong> (luka tusuk jarum bekas pakai) saat membuang spuit ke <em>safety box</em> yang sudah terisi penuh di IGD. Mengacu pada <em>Clinical Pathway</em> penanganan awal pajanan darah, tindakan pertolongan pertama yang paling tepat dilakukan segera adalah?",
+    correctKey: "E",
+    options: [
+      { key: "A", text: "Memencet area luka tusukan secara agresif agar seluruh darah terkontaminasi keluar dari jaringan.", exp: "Salah. PPT secara eksplisit melarang memencet luka secara agresif." },
+      { key: "B", text: "Mengisap luka dengan mulut lalu merendam jari dalam cairan disinfektan kaustik berkonsentrasi tinggi.", exp: "Salah. Mengisap luka dan menggunakan bahan kaustik dilarang pada pertolongan pertama pajanan darah." },
+      { key: "C", text: "Langsung mengonsumsi obat Profilaksis Pasca-Pajanan (PEP) HIV tanpa perlu melaporkan ke unit K3RS.", exp: "Salah. PEP diberikan setelah pelaporan, penilaian pajanan, dan pemeriksaan risiko infeksi (HIV/HBV/HCV) bila ada indikasi." },
+      { key: "D", text: "Menutup kembali jarum bekas pakai (recapping) agar tidak melukai petugas lain sebelum mencuci tangan.", exp: "Salah. Recapping jarum bekas secara rutin dilarang keras karena justru meningkatkan risiko tertusuk jarum." },
+      { key: "E", text: "Mencuci luka segera dengan air mengalir dan sabun tanpa memencet agresif, lalu segera melapor ke atasan/unit K3RS.", exp: "Benar. Langkah 1–2 clinical pathway pajanan darah: cuci luka dengan air mengalir & sabun (jangan dipencet agresif/diisap/bahan kaustik), lalu lapor segera." }
+    ],
+    remember: "Tertusuk jarum: Cuci air mengalir + sabun (DILARANG pencet agresif, isap, bahan kaustik) -> Lapor K3 -> Nilai pajanan -> Tes HIV/HBV/HCV -> PEP/Vaksin Hep B.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 44–46"
+  },
+  {
+    id: 16,
+    topic: "Konsep Dasar Manajemen Risiko ISO 31000 & Klasifikasi",
+    prediction: "TINGGI",
+    type: "Konsep Teoretis",
+    taxonomy: "C2",
+    stem: "Sebuah rumah sakit mengembangkan kerangka kerja manajemen risiko yang mengacu pada standar <strong>ISO 31000:2018</strong>. Pernyataan yang paling tepat menggambarkan definisi risiko serta prinsip fundamental standar tersebut dalam pelayanan kesehatan adalah?",
+    correctKey: "A",
+    options: [
+      { key: "A", text: "Risiko adalah dampak ketidakpastian terhadap tujuan organisasi, dengan prinsip utama yang bersifat proaktif mengenali potensi kegagalan.", exp: "Benar. ISO 31000:2018 mendefinisikan risiko sebagai dampak ketidakpastian terhadap tujuan organisasi dengan konsep kunci proaktif, bukan sekadar reaktif." },
+      { key: "B", text: "Risiko adalah kerugian finansial yang pasti terjadi, dengan prinsip utama memberikan respons hukum pasca-insiden.", exp: "Salah. Risiko mencakup ketidakpastian klinis maupun non-klinis, dan prinsip utamanya proaktif sebelum kerugian timbul." },
+      { key: "C", text: "Risiko adalah kesalahan medis yang dilakukan dokter, dengan prinsip utama menyusun sanksi disiplin bagi staf.", exp: "Salah. Manajemen risiko berfokus pada perlindungan sistem secara menyeluruh, bukan menghukum staf." },
+      { key: "D", text: "Risiko adalah kejadian sentinel di kamar operasi, sehingga pengelolaannya hanya diterapkan di instalasi bedah.", exp: "Salah. Manajemen risiko mencakup seluruh proses pelayanan kesehatan (klinis maupun non-klinis)." },
+      { key: "E", text: "Risiko adalah angka infeksi nosokomial tahunan, dengan pendekatan reaktif menunggu laporan keluhan pasien.", exp: "Salah. Pendekatan manajemen risiko harus sistematis dan proaktif, bukan pasif menunggu keluhan." }
+    ],
+    remember: "ISO 31000:2018 -> Risiko = Dampak ketidakpastian terhadap tujuan organisasi. Prinsip kunci = PROAKTIF, bukan reaktif.",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 2"
+  },
+  {
+    id: 17,
+    topic: "Konsep Dasar Manajemen Risiko ISO 31000 & Klasifikasi",
+    prediction: "TINGGI",
+    type: "Konsep Teoretis",
+    taxonomy: "C2",
+    stem: "Dalam struktur organisasi manajemen risiko rumah sakit, Kepala Instalasi Farmasi ditunjuk secara resmi sebagai pihak yang <strong>bertanggung jawab penuh untuk mengelola dan memantau risiko</strong> kesalahan dispensing obat LASA yang telah dicatat dalam dokumen <em>dashboard</em> risiko RS. Peran Kepala Instalasi Farmasi tersebut disebut?",
+    correctKey: "B",
+    options: [
+      { key: "A", text: "Risk Register, karena berfungsi sebagai sistem pencatatan status pemantauan risiko.", exp: "Salah. Risk Register adalah dokumen terstruktur (dashboard) pencatat risiko, bukan individu/pihak penanggung jawab." },
+      { key: "B", text: "Risk Owner, karena merupakan pihak/individu yang bertanggung jawab penuh mengelola dan memantau risiko tertentu.", exp: "Benar. Dalam infrastruktur organisasi manajemen risiko, Risk Owner adalah pihak/individu yang bertanggung jawab penuh mengelola & memantau risiko tertentu." },
+      { key: "C", text: "Risk Assessment, karena menjalankan proses identifikasi, analisis, dan evaluasi risiko.", exp: "Salah. Risk Assessment adalah keseluruhan proses identifikasi, analisis, dan evaluasi risiko." },
+      { key: "D", text: "Risk Control, karena melakukan tindakan sistematis untuk memitigasi risiko di farmasi.", exp: "Salah. Risk Control adalah tindakan sistematis untuk mengubah/mengurangi risiko." },
+      { key: "E", text: "Residual Risk, karena merupakan bagian risiko yang tersisa setelah pengendalian diterapkan.", exp: "Salah. Residual Risk adalah risiko sisa setelah seluruh pengendalian optimal diterapkan." }
+    ],
+    remember: "Risk Owner = Orangnya (penanggung jawab); Risk Register = Dokumen/Dashboard-nya; Residual Risk = Risiko sisanya.",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 4"
+  },
+  {
+    id: 18,
+    topic: "Konsep Dasar Manajemen Risiko ISO 31000 & Klasifikasi",
+    prediction: "SEDANG",
+    type: "Analisis Kasus",
+    taxonomy: "C3",
+    stem: "Untuk mengatasi risiko kesalahan pemilihan obat berkemasan mirip (<strong>LASA/NORUM</strong>) di Instalasi Farmasi, rumah sakit telah menerapkan pemisahan rak obat dan pelabelan khusus. Selanjutnya, tim mutu <strong>memantau indikator dan mengevaluasi apakah pemisahan rak tersebut benar-benar berhasil menurunkan angka kesalahan dispensing</strong>. Dalam <em>Triad of Healthcare Administration</em>, aktivitas evaluasi data tersebut mencerminkan lensa?",
+    correctKey: "C",
+    options: [
+      { key: "A", text: "Patient Safety, karena berfokus langsung mencegah cedera fisik pada individu pasien.", exp: "Salah. Lensa Patient Safety berfokus langsung pada pencegahan cedera pada pasien akibat salah obat." },
+      { key: "B", text: "Risk Management, karena berfokus mengidentifikasi akar penyebab kemasan mirip dan menetapkan pemisahan rak.", exp: "Salah. Lensa Risk Management berfokus pada sistem: identifikasi akar penyebab, menilai frekuensi/keparahan, dan menetapkan pengendalian." },
+      { key: "C", text: "Quality Improvement, karena berfokus pada data, pemantauan indikator, dan evaluasi efektivitas perubahan secara berkesinambungan.", exp: "Benar. Pada kasus LASA di PPT, Lensa Quality Improvement berfokus pada data & evaluasi apakah pemisahan rak menurunkan angka kesalahan dispensing." },
+      { key: "D", text: "Occupational Safety (K3RS), karena melindungi staf farmasi dari paparan bahan kimia berbahaya.", exp: "Salah. K3RS tidak termasuk komponen Triad of Healthcare Administration pada kerangka ini dan tidak berfokus pada dispensing LASA." },
+      { key: "E", text: "Clinical Governance Legal, karena berfokus pada pencegahan tuntutan hukum dari keluarga pasien.", exp: "Salah. Tiga komponen Triad di PPT adalah Patient Safety, Risk Management, dan Quality Improvement." }
+    ],
+    remember: "Triad Kasus LASA: Patient Safety (cegah cedera pasien) | Risk Management (atur sistem/pisah rak) | Quality Improvement (pantau data indikator keberhasilan).",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 5–6"
+  },
+  {
+    id: 19,
+    topic: "Konsep Dasar Manajemen Risiko ISO 31000 & Klasifikasi",
+    prediction: "SEDANG",
+    type: "Klasifikasi Risiko",
+    taxonomy: "C2",
+    stem: "Di sebuah rumah sakit terjadi <strong>gangguan pasokan listrik disertai kegagalan genset cadangan</strong>, yang berakibat pada terganggunya fungsi beberapa ventilator di ruang ICU serta terhambatnya distribusi stok obat esensial. Berdasarkan klasifikasi risiko pelayanan kesehatan, peristiwa tersebut paling tepat digolongkan sebagai?",
+    correctKey: "D",
+    options: [
+      { key: "A", text: "Risiko Klinis, karena berhubungan langsung dengan kesalahan diagnosis dan terapi definitif.", exp: "Salah. Risiko klinis terkait langsung tata laksana medis (salah diagnosis, salah dosis, keterlambatan terapi definitif)." },
+      { key: "B", text: "Risiko Teknologi Informasi (IT), karena memengaruhi sistem pencatatan rekam medis elektronik.", exp: "Salah. Risiko IT mencakup RME down, kehilangan data rekam medis, atau kesalahan peresepan digital." },
+      { key: "C", text: "Risiko Hukum dan Etik, karena berkaitan dengan pelanggaran kerahasiaan data pasien.", exp: "Salah. Risiko hukum & etik terkait kepatuhan regulasi (kerahasiaan data, informed consent tidak adekuat)." },
+      { key: "D", text: "Risiko Operasional, karena melibatkan gangguan infrastruktur fisik, kerusakan alat medis, dan ketersediaan stok esensial.", exp: "Benar. Contoh eksak Risiko Operasional di PPT adalah gangguan pasokan listrik/genset mati, kerusakan ventilator, dan kekosongan stok obat esensial." },
+      { key: "E", text: "Risiko K3RS, karena merupakan ancaman paparan biologis dan ergonomi terhadap staf ICU.", exp: "Salah. Risiko K3RS berfokus pada perlindungan staf medis dari bahaya kerja (tusuk jarum, kimia, ergonomi)." }
+    ],
+    remember: "Listrik/genset mati, ventilator rusak, obat esensial kosong = Risiko Operasional (infrastruktur fisik).",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 7–8"
+  },
+  {
+    id: 20,
+    topic: "Proses Manajemen Risiko, Matriks 5x5 & Etika",
+    prediction: "TINGGI",
+    type: "Analisis Kuantitatif",
+    taxonomy: "C3",
+    stem: "Pada simulasi <em>Risk Register</em> Unit Gawat Darurat (IGD), risiko <strong>keterlambatan identifikasi sepsis</strong> dinilai memiliki tingkat peluang <strong>Mungkin (Likelihood = 3)</strong> dan tingkat dampak klinis <strong>Katastropik (Severity = 5)</strong> karena mengancam nyawa. Berapakah skor risiko awal dan klasifikasi prioritasnya pada Matriks Risiko 5x5?",
+    correctKey: "E",
+    options: [
+      { key: "A", text: "Skor 8 (L + S), masuk kategori Risiko Sedang yang cukup dipantau rutin.", exp: "Salah. Rumus skor risiko adalah perkalian (Likelihood x Severity), bukan penjumlahan." },
+      { key: "B", text: "Skor 12 (3 x 4), masuk kategori Risiko Tinggi yang memerlukan audit tahunan.", exp: "Salah. Severity katastropik bernilai 5, bukan 4 (skor 12 adalah contoh pasien jatuh saat transfer)." },
+      { key: "C", text: "Skor 15 (3 x 5), masuk kategori Risiko Rendah karena peluangnya baru tingkat mungkin.", exp: "Salah. Skor 15 pada Matriks 5x5 berada di zona merah (Risiko Tinggi), bukan risiko rendah." },
+      { key: "D", text: "Skor 25 (5 x 5), masuk kategori Risiko Ekstrem karena pasti terjadi setiap hari.", exp: "Salah. Likelihood bernilai 3 (Mungkin), bukan 5 (Sangat Sering)." },
+      { key: "E", text: "Skor 15 (3 x 5), masuk kategori Risiko Tinggi yang menuntut intervensi dan pengendalian segera.", exp: "Benar. Skor Risiko = Likelihood (3) x Severity (5) = 15, yang mengklasifikasikan keterlambatan identifikasi sepsis ke dalam Kategori Risiko Tinggi." }
+    ],
+    remember: "Skor Risiko = Likelihood (1–5) x Severity (1–5). Kasus Sepsis IGD: L=3 x S=5 = 15 (Risiko Tinggi).",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 13–17"
+  },
+  {
+    id: 21,
+    topic: "Proses Manajemen Risiko, Matriks 5x5 & Etika",
+    prediction: "TINGGI",
+    type: "Analisis Kasus",
+    taxonomy: "C4",
+    stem: "Pada tahap <strong>Evaluasi dan Prioritisasi Risiko</strong>, tim manajemen menemukan potensi insiden kesalahan pemberian obat fatal yang menyebabkan kematian. Frekuensinya dinilai <strong>Sangat Jarang (Likelihood = 1)</strong> dengan dampak <strong>Katastropik (Severity = 5)</strong>, sehingga menghasilkan <strong>Skor Risiko = 5</strong>. Prinsip pengambilan keputusan yang paling tepat terhadap hasil tersebut adalah?",
+    correctKey: "A",
+    options: [
+      { key: "A", text: "Tetap memprioritaskan mitigasi mutlak karena skor numerik bukan penentu tunggal bila dampaknya katastropik.", exp: "Benar. PPT menekankan bahwa skor numerik bukan penentu tunggal: meski L=1 x S=5 hanya bernilai 5, dampak katastropik (kematian) menuntut prioritas mitigasi mutlak." },
+      { key: "B", text: "Memasukkan risiko ke kategori dapat diterima dan cukup dipantau rutin karena skor totalnya rendah.", exp: "Salah. Mengabaikan dampak katastropik hanya karena skor perkalian rendah melanggar prinsip keselamatan pasien." },
+      { key: "C", text: "Menghapus risiko tersebut dari Risk Register sampai angka kejadiannya meningkat minimal menjadi skor 12.", exp: "Salah. Risiko fatal tidak boleh dihapus atau ditunggu sampai terjadi berulang kali." },
+      { key: "D", text: "Menurunkan skala Severity menjadi 3 agar sebanding dengan nilai Likelihood yang sangat jarang.", exp: "Salah. Skala Severity harus mencerminkan beratnya dampak klinis aktual (kematian = 5) dan tidak boleh dimanipulasi." },
+      { key: "E", text: "Menyerahkan penanganan risiko sepenuhnya kepada imbauan lisan agar petugas lebih berhati-hati.", exp: "Salah. Imbauan adalah intervensi tingkat lemah yang tidak memadai untuk risiko berdampak kematian." }
+    ],
+    remember: "Skor numerik BUKAN penentu tunggal! L=1 x S=5 (Skor 5) tetap WAJIB mitigasi mutlak karena dampak Katastropik (kematian).",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 18"
+  },
+  {
+    id: 22,
+    topic: "Proses Manajemen Risiko, Matriks 5x5 & Etika",
+    prediction: "TINGGI",
+    type: "Analisis Kasus",
+    taxonomy: "C3",
+    stem: "Untuk mengeliminasi risiko tertukarnya saluran oksigen dan gas anestesi di ruang operasi, rumah sakit mengganti seluruh sambungan pipa gas medis dengan desain konektor unik yang secara fisik tidak mungkin dipasang pada saluran yang keliru (<strong>forcing functions</strong>). Berdasarkan <strong>Hierarki Intervensi AHRQ</strong> pada tahap pengendalian risiko, tindakan ini tergolong?",
+    correctKey: "B",
+    options: [
+      { key: "A", text: "Tingkat Lemah, karena sangat bergantung pada kepatuhan dan ingatan individu petugas kamar operasi.", exp: "Salah. Tingkat lemah meliputi kebijakan baru, prosedur tertulis, pelatihan ulang, atau imbauan berhati-hati." },
+      { key: "B", text: "Tingkat Kuat, karena berbasis desain sistem yang paling andal sehingga kesalahan tidak mungkin terjadi.", exp: "Benar. Hierarki AHRQ menempatkan desain sistem seperti forcing functions (konektor gas medis tak bisa tertukar), automasi resep, dan standardisasi alat sebagai Tingkat Kuat." },
+      { key: "C", text: "Tingkat Menengah, karena fungsinya setara dengan ceklis ganda (double-check) dan pengingat visual EMR.", exp: "Salah. Ceklis ganda, pengurangan beban kerja, dan pengingat visual otomatis di EMR merupakan contoh Tingkat Menengah." },
+      { key: "D", text: "Pengendalian Administratif, karena diwujudkan melalui revisi standar prosedur operasional (SPO).", exp: "Salah. Perubahan fisik konektor adalah rekayasa desain sistem (tingkat kuat), bukan sekadar aturan administratif." },
+      { key: "E", text: "Tingkat Reaktif, karena baru dapat mendeteksi kesalahan setelah gas medis terhirup oleh pasien.", exp: "Salah. Forcing functions bekerja secara proaktif mencegah kesalahan terjadi sejak awal." }
+    ],
+    remember: "Hierarki AHRQ: KUAT (Desain Sistem: forcing functions, automasi, standardisasi) > MENENGAH (Double-check, EMR alert) > LEMAH (SOP, pelatihan, imbauan).",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 19"
+  },
+  {
+    id: 23,
+    topic: "Proses Manajemen Risiko, Matriks 5x5 & Etika",
+    prediction: "TINGGI",
+    type: "Analisis Kasus",
+    taxonomy: "C4",
+    stem: "Setelah IGD menerapkan sistem deteksi dini sepsis, penilaian ulang menunjukkan skor risiko keterlambatan identifikasi sepsis turun dari <strong>15 (L=3, S=5)</strong> menjadi <strong>Risiko Residual 10 (L=2, S=5)</strong>. Pelajaran konseptual yang paling tepat ditarik dari perubahan skor tersebut adalah?",
+    correctKey: "C",
+    options: [
+      { key: "A", text: "Intervensi dinyatakan gagal total karena nilai Severity masih bertahan pada angka maksimal (5).", exp: "Salah. Intervensi berhasil menurunkan peluang kejadian (Likelihood dari 3 ke 2) sehingga skor total turun dari 15 ke 10." },
+      { key: "B", text: "Pemantauan terhadap risiko sepsis dapat dihentikan permanen karena sudah berubah menjadi risiko residual.", exp: "Salah. Risiko residual (skor 10) tetap menuntut pemantauan berkesinambungan." },
+      { key: "C", text: "Pengendalian efektif sering berhasil menurunkan peluang kejadian (Likelihood), tetapi belum tentu mengubah beratnya konsekuensi (Severity) jika insiden tetap lolos.", exp: "Benar. Sesuai pelajaran penting di PPT: pengendalian sistem menurunkan Likelihood, namun jika keterlambatan sepsis tetap lolos, konsekuensinya tetap mengancam nyawa (Severity = 5)." },
+      { key: "D", text: "Risiko residual membuktikan bahwa sistem kesehatan dapat mencapai kondisi bebas risiko secara mutlak (zero risk).", exp: "Salah. Keberadaan residual risk justru menunjukkan selalu ada risiko tersisa meski pengendalian optimal telah diterapkan." },
+      { key: "E", text: "Setiap penurunan nilai Likelihood secara otomatis wajib diikuti penurunan nilai Severity secara proporsional.", exp: "Salah. Likelihood dan Severity adalah dua parameter berbeda; menurunkan frekuensi tidak otomatis mengubah fatalitas penyakit bila insiden terjadi." }
+    ],
+    remember: "Residual Risk (Sepsis: 15 -> 10): Kontrol efektif turunkan Likelihood (3->2), tapi Severity tetap 5 jika insiden lolos. Wajib tetap dipantau!",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 21"
+  },
+  {
+    id: 24,
+    topic: "Proses Manajemen Risiko, Matriks 5x5 & Etika",
+    prediction: "SEDANG",
+    type: "Etika Kedokteran",
+    taxonomy: "C2",
+    stem: "Selama berlangsungnya investigasi mendalam (<em>Root Cause Analysis</em>) dan pelaporan insiden keselamatan pasien di rumah sakit, seluruh tim investigator diwajibkan <strong>melindungi data medis serta privasi pasien secara ketat</strong> agar tidak bocor ke pihak tidak berwenang. Implementasi ini mencerminkan landasan moral manajemen risiko berupa prinsip?",
+    correctKey: "D",
+    options: [
+      { key: "A", text: "Beneficence, karena mengambil keputusan proaktif yang memberikan manfaat klinis maksimal.", exp: "Salah. Beneficence berfokus pada berbuat baik dan meningkatkan standar keselamatan sistem." },
+      { key: "B", text: "Justice, karena menjamin alokasi sumber daya keselamatan secara proporsional tanpa diskriminasi.", exp: "Salah. Justice (keadilan) berkaitan dengan pelayanan adil tanpa diskriminasi dan alokasi sumber daya." },
+      { key: "C", text: "Professional Accountability, karena berpartisipasi aktif dalam perbaikan sistem tanpa menutupi kesalahan.", exp: "Salah. Professional Accountability berkaitan dengan pertanggungjawaban keputusan klinis dan partisipasi perbaikan sistem." },
+      { key: "D", text: "Confidentiality, karena melindungi data medis dan privasi pasien selama proses investigasi dan pelaporan insiden.", exp: "Benar. Confidentiality (kerahasiaan) secara spesifik diterapkan untuk melindungi data medis & privasi pasien saat RCA atau pelaporan insiden." },
+      { key: "E", text: "Autonomy, karena memastikan penyampaian informasi yang jujur dalam proses informed consent.", exp: "Salah. Autonomy berfokus pada informed consent dan penghormatan hak/keputusan klinis pasien." }
+    ],
+    remember: "6 Landasan Moral MR: Beneficence, Non-maleficence (cegah komisi/omisi), Autonomy (informed consent), Justice (adil), Confidentiality (privasi saat RCA), Accountability.",
+    source: "PPT 9.2 Manajemen Risiko dalam Pelayanan Kesehatan (dr. Nida Faradisa Fauziyah), slide 22–23"
+  },
+  {
+    id: 25,
+    topic: "K3RS, PPI & Needlestick Injury",
+    prediction: "SEDANG",
+    type: "Regulasi & K3RS",
+    taxonomy: "C2",
+    stem: "Sebagai bagian dari program <strong>K3RS (Permenkes No. 66 Tahun 2016)</strong>, manajemen rumah sakit menyediakan <strong>safety box khusus benda tajam</strong> di setiap troli tindakan untuk mengisolasi bahaya jarum bekas dari tenaga kesehatan. Berdasarkan <strong>Hierarki Pengendalian Risiko K3</strong>, langkah tersebut termasuk pada tingkatan?",
+    correctKey: "E",
+    options: [
+      { key: "A", text: "Eliminasi, karena menghilangkan seluruh penggunaan jarum suntik dari pelayanan medis.", exp: "Salah. Eliminasi menghilangkan bahaya sepenuhnya pada sumbernya (paling kuat), sedangkan jarum masih digunakan." },
+      { key: "B", text: "Substitusi, karena mengganti bahan kimia berbahaya dengan bahan lain yang lebih aman.", exp: "Salah. Substitusi adalah mengganti bahan/proses berbahaya dengan alternatif yang lebih aman." },
+      { key: "C", text: "Pengendalian Administratif, karena berupa pembuatan SOP dan pengaturan jadwal rotasi kerja.", exp: "Salah. Pengendalian administratif meliputi SOP, pembatasan waktu kerja, dan pelatihan." },
+      { key: "D", text: "Alat Pelindung Diri (APD), karena dikenakan langsung pada tubuh individu petugas kesehatan.", exp: "Salah. APD adalah perlindungan pada individu klinis (tingkatan paling bawah/paling bergantung perilaku)." },
+      { key: "E", text: "Pengendalian Teknik, karena mengisolasi bahaya secara fisik dari pekerja melalui fasilitas pengaman.", exp: "Benar. Contoh eksak Pengendalian Teknik pada Hierarki Pengendalian Risiko K3 di PPT adalah penyediaan safety box jarum untuk mengisolasi bahaya." }
+    ],
+    remember: "Hierarki K3 (Kuat -> Lemah): Eliminasi > Substitusi > Pengendalian Teknik (cth: safety box) > Administratif (SOP/shift) > APD.",
+    source: "PPT 9.1 Konsep Dasar Keselamatan Pasien (dr. Nida Faradisa Fauziyah), slide 35 & 42"
+  }
+];
+
+// State
+let currentMode = 'practice'; // 'practice' | 'exam' | 'high'
+let activeQuestions = [];
+let currentIndex = 0;
+let userAnswers = {}; // { qId: 'A' (original key) }
+let flagged = {};     // { qId: true }
+let renderedOptionsMap = {}; // { qId: [shuffled option objects] }
+let timerInterval = null;
+let timeLeft = 0;
+
+const STORAGE_KEY = 'fkums_ph_ps_mr_v1';
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { bestScore: null, sessions: 0, theme: 'light' };
+  } catch {
+    return { bestScore: null, sessions: 0, theme: 'light' };
+  }
+}
+
+function saveProgress(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function initApp() {
+  const prog = loadProgress();
+  applyTheme(prog.theme || 'light');
+
+  // Populate topic dropdown
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))];
+  const sel = document.getElementById('topicFilter');
+  sel.innerHTML = `<option value="ALL">Semua Topik (${QUESTIONS.length} Soal)</option>`;
+  topics.forEach(t => {
+    const cnt = QUESTIONS.filter(q => q.topic === t).length;
+    sel.innerHTML += `<option value="${t}">${t} (${cnt} Soal)</option>`;
+  });
+
+  updateHomeStats();
+}
+
+function updateHomeStats() {
+  const prog = loadProgress();
+  document.getElementById('statHighCount').textContent = QUESTIONS.filter(q => q.prediction === 'TINGGI').length;
+  document.getElementById('statBestScore').textContent = prog.bestScore !== null ? prog.bestScore + '%' : '-';
+  document.getElementById('statSessions').textContent = prog.sessions || 0;
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('btnTheme');
+  btn.textContent = theme === 'dark' ? '☀️ Terang' : '🌙 Gelap';
+}
+
+function toggleTheme() {
+  const prog = loadProgress();
+  prog.theme = prog.theme === 'dark' ? 'light' : 'dark';
+  saveProgress(prog);
+  applyTheme(prog.theme);
+}
+
+function resetProgress() {
+  if (confirm('Hapus seluruh riwayat skor dan progres belajar di browser ini?')) {
+    const theme = loadProgress().theme;
+    saveProgress({ bestScore: null, sessions: 0, theme });
+    updateHomeStats();
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startQuiz(mode) {
+  currentMode = mode;
+  userAnswers = {};
+  flagged = {};
+  renderedOptionsMap = {};
+  currentIndex = 0;
+  clearInterval(timerInterval);
+
+  let pool = [...QUESTIONS];
+  if (mode === 'practice') {
+    const chosenTopic = document.getElementById('topicFilter').value;
+    if (chosenTopic !== 'ALL') {
+      pool = pool.filter(q => q.topic === chosenTopic);
+    }
+  } else if (mode === 'high') {
+    pool = pool.filter(q => q.prediction === 'TINGGI');
+  }
+
+  const shouldShuffleQ = document.getElementById('chkShuffleQ').checked;
+  const shouldShuffleOpts = document.getElementById('chkShuffleOpts').checked;
+
+  activeQuestions = shouldShuffleQ ? shuffleArray(pool) : pool;
+  activeQuestions.forEach(q => {
+    renderedOptionsMap[q.id] = shouldShuffleOpts ? shuffleArray(q.options) : [...q.options];
+  });
+
+  // UI Setup
+  document.getElementById('viewHome').classList.add('hidden');
+  document.getElementById('viewResult').classList.add('hidden');
+  document.getElementById('viewQuiz').classList.remove('hidden');
+
+  const modeNames = {
+    practice: 'Mode Latihan (Pembahasan Langsung)',
+    exam: 'Mode Simulasi Ujian (CBT)',
+    high: 'Mode Fokus Prediksi TINGGI'
+  };
+  document.getElementById('modeLabel').textContent = modeNames[mode];
+
+  const timerBox = document.getElementById('timerBox');
+  if (mode === 'exam') {
+    timeLeft = activeQuestions.length * 60;
+    timerBox.classList.remove('hidden');
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        alert('Waktu simulasi ujian telah habis! Jawaban Anda akan dievaluasi.');
+        finishQuiz();
+      }
+    }, 1000);
+  } else {
+    timerBox.classList.add('hidden');
+  }
+
+  renderQuestion();
+  renderNavGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  document.getElementById('timerBox').textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function renderQuestion() {
+  const q = activeQuestions[currentIndex];
+  const opts = renderedOptionsMap[q.id];
+  const chosenKey = userAnswers[q.id];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  document.getElementById('qCounter').textContent = `Soal ${currentIndex + 1} / ${activeQuestions.length}`;
+
+  // Badges
+  const predClass = q.prediction === 'TINGGI' ? 'badge-high' : 'badge-med';
+  document.getElementById('qBadges').innerHTML = `
+    <span class="badge ${predClass}">Prediksi: ${q.prediction}</span>
+    <span class="badge badge-topic">${q.topic}</span>
+    <span class="badge badge-tax">${q.type} • ${q.taxonomy}</span>
+  `;
+
+  document.getElementById('qStem').innerHTML = q.stem;
+
+  // Options
+  const optContainer = document.getElementById('qOptions');
+  optContainer.innerHTML = '';
+
+  const showImmediate = (currentMode !== 'exam') && Boolean(chosenKey);
+
+  opts.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    if (showImmediate) {
+      btn.disabled = true;
+      if (opt.key === q.correctKey) btn.classList.add('correct');
+      else if (opt.key === chosenKey) btn.classList.add('wrong');
+    } else if (opt.key === chosenKey) {
+      btn.classList.add('selected');
+    }
+
+    btn.innerHTML = `
+      <span class="option-letter">${letters[idx]}</span>
+      <span>${opt.text}</span>
+    `;
+    btn.onclick = () => selectOption(q.id, opt.key);
+    optContainer.appendChild(btn);
+  });
+
+  // Explanation box
+  const expBox = document.getElementById('qExplanation');
+  if (showImmediate) {
+    expBox.classList.remove('hidden');
+    expBox.innerHTML = buildExplanationHTML(q, opts, chosenKey);
+  } else {
+    expBox.classList.add('hidden');
+  }
+
+  // Buttons state
+  document.getElementById('btnPrev').disabled = currentIndex === 0;
+  document.getElementById('btnNext').classList.toggle('hidden', currentIndex === activeQuestions.length - 1);
+  document.getElementById('btnFlag').textContent = flagged[q.id] ? '🚩 Hapus Ragu' : '🚩 Ragu-ragu';
+}
+
+function buildExplanationHTML(q, opts, chosenKey) {
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const isRight = chosenKey === q.correctKey;
+  const statusText = chosenKey
+    ? (isRight ? '✅ Jawaban Anda BENAR!' : '❌ Jawaban Anda Kurang Tepat.')
+    : '⚪ Tidak Dijawab';
+
+  let listHtml = '';
+  opts.forEach((opt, idx) => {
+    const isCorr = opt.key === q.correctKey;
+    listHtml += `<div class="exp-item ${isCorr ? 'is-correct' : ''}">
+      <strong>Opsi ${letters[idx]} ${isCorr ? '(Kunci)' : ''}:</strong> ${opt.exp}
+    </div>`;
+  });
+
+  return `
+    <h4>${statusText} — Pembahasan Lengkap</h4>
+    ${listHtml}
+    <div class="poin-ingat">💡 Poin Ingat: ${q.remember}</div>
+    <div class="source-tag">📚 Sumber: ${q.source}</div>
+  `;
+}
+
+function selectOption(qId, optKey) {
+  userAnswers[qId] = optKey;
+  renderQuestion();
+  renderNavGrid();
+}
+
+function toggleFlag() {
+  const q = activeQuestions[currentIndex];
+  flagged[q.id] = !flagged[q.id];
+  renderQuestion();
+  renderNavGrid();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+    renderNavGrid();
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < activeQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    renderNavGrid();
+  }
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  renderQuestion();
+  renderNavGrid();
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = '';
+  activeQuestions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-num';
+    btn.textContent = idx + 1;
+    if (idx === currentIndex) btn.classList.add('current');
+
+    const ans = userAnswers[q.id];
+    if (flagged[q.id]) {
+      btn.classList.add('flagged');
+    } else if (ans) {
+      if (currentMode === 'exam') {
+        btn.classList.add('answered');
+      } else {
+        btn.classList.add(ans === q.correctKey ? 'is-right' : 'is-wrong');
+      }
+    }
+    btn.onclick = () => jumpTo(idx);
+    grid.appendChild(btn);
+  });
+}
+
+function confirmFinish() {
+  const unanswered = activeQuestions.filter(q => !userAnswers[q.id]).length;
+  const msg = unanswered > 0
+    ? `Masih ada ${unanswered} soal belum dijawab. Yakin ingin mengakhiri dan melihat hasil?`
+    : 'Selesaikan sesi dan lihat evaluasi skor Anda sekarang?';
+  if (confirm(msg)) {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('viewQuiz').classList.add('hidden');
+  document.getElementById('viewResult').classList.remove('hidden');
+
+  let correctCount = 0;
+  const topicStats = {};
+
+  activeQuestions.forEach(q => {
+    if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+    topicStats[q.topic].total++;
+    if (userAnswers[q.id] === q.correctKey) {
+      correctCount++;
+      topicStats[q.topic].correct++;
+    }
+  });
+
+  const pct = Math.round((correctCount / activeQuestions.length) * 100);
+  document.getElementById('resScore').textContent = pct + '%';
+  document.getElementById('resDetail').textContent = `${correctCount} / ${activeQuestions.length} Benar`;
+
+  let msg = '';
+  if (pct >= 80) msg = 'Luar biasa! Penguasaan materi Patient Safety & Manajemen Risiko Anda sangat siap untuk Ujian Blok FK UMS. 🎯';
+  else if (pct >= 65) msg = 'Bagus! Tinggal pertajam beberapa topik yang masih di bawah 75% pada grafik area lemah di bawah. 💪';
+  else msg = 'Masih perlu penguatan konsep. Pelajari pembahasan lengkap dan ulangi Mode Fokus Prediksi TINGGI! 📚';
+  document.getElementById('resMessage').textContent = msg;
+
+  // Save to localStorage
+  const prog = loadProgress();
+  prog.sessions = (prog.sessions || 0) + 1;
+  if (prog.bestScore === null || pct > prog.bestScore) prog.bestScore = pct;
+  saveProgress(prog);
+  updateHomeStats();
+
+  // Render Weak Area Chart
+  const chart = document.getElementById('weakAreaChart');
+  chart.innerHTML = '';
+  const sortedTopics = Object.entries(topicStats).sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total));
+
+  sortedTopics.forEach(([topic, st]) => {
+    const tPct = Math.round((st.correct / st.total) * 100);
+    const color = tPct >= 80 ? 'var(--success)' : (tPct >= 60 ? 'var(--warning)' : 'var(--danger)');
+    const tag = tPct < 60 ? ' (Area Lemah ⚠️)' : '';
+    chart.innerHTML += `
+      <div class="bar-row">
+        <div class="bar-label">
+          <span>${topic}${tag}</span>
+          <span>${st.correct}/${st.total} (${tPct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${tPct}%; background:${color};"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Render Full Review List
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  activeQuestions.forEach((q, idx) => {
+    const opts = renderedOptionsMap[q.id];
+    const chosenKey = userAnswers[q.id];
+    const chosenIdx = opts.findIndex(o => o.key === chosenKey);
+    const correctIdx = opts.findIndex(o => o.key === q.correctKey);
+    const chosenLabel = chosenIdx >= 0 ? `${letters[chosenIdx]}. ${opts[chosenIdx].text}` : 'Tidak dijawab';
+    const correctLabel = `${letters[correctIdx]}. ${opts[correctIdx].text}`;
+
+    reviewList.innerHTML += `
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <strong>Soal ${idx + 1} (${q.topic})</strong>
+          <span class="badge ${q.prediction === 'TINGGI' ? 'badge-high' : 'badge-med'}">Prediksi: ${q.prediction}</span>
+        </div>
+        <div style="margin-bottom:10px;">${q.stem}</div>
+        <div style="font-size:0.88rem; margin-bottom:4px;"><strong>Jawaban Anda:</strong> ${chosenLabel}</div>
+        <div style="font-size:0.88rem; color:var(--success); margin-bottom:10px;"><strong>Kunci Jawaban:</strong> ${correctLabel}</div>
+        <div class="explanation-box" style="margin-top:8px;">
+          ${buildExplanationHTML(q, opts, chosenKey)}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('reviewContainer').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleReviewList() {
+  document.getElementById('reviewContainer').classList.toggle('hidden');
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  document.getElementById('viewQuiz').classList.add('hidden');
+  document.getElementById('viewResult').classList.add('hidden');
+  document.getElementById('viewHome').classList.remove('hidden');
+  updateHomeStats();
+}
+
+initApp();
+</script>
+</body>
+</html>
